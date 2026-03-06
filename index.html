@@ -442,71 +442,44 @@
             <!-- Pytanie 2 -->
             <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <button class="w-full px-8 py-5 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
-                    <span class="text-lg font-heading font-bold text-day-blue">Jak umówić się na zajęcia próbne / konsultację?</span>
+                    <span class="text-lg font-heading font-bold text-day-blue">Jak zapisać się na zajęcia?</span>
                     <i class="fa-solid fa-chevron-down text-buenos-red transition-transform duration-300"></i>
                 </button>
                 <div class="accordion-content">
                     <div class="px-8 pb-6 pt-2 text-gray-600">
-                        <p>Wystarczy zadzwonić na nasz numer lub napisać maila. Możesz też skorzystać z Agenta AI w prawym dolnym rogu ekranu, aby szybko sprawdzić poziom języka i umówić spotkanie!</p>
+                        <p>Wystarczy zadzwonić na nasz numer lub napisać maila. Możesz też skorzystać z Agenta AI w prawym dolnym rogu ekranu, aby sprawdzić poziom języka i poprosić o przygotowanie oferty!</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Kontakt -->
-    <section id="kontakt" class="py-24 bg-gray-50 border-t border-gray-200">
-        <div class="container mx-auto px-4 flex flex-col lg:flex-row gap-16 items-center">
-            <div class="lg:w-1/2 w-full">
-                <h2 class="text-5xl font-heading font-black text-day-blue mb-6">Rozpocznijmy <br><span class="text-buenos-red">naukę!</span></h2>
-                <p class="text-lg text-gray-600 mb-10">
-                    Masz pytania? Chcesz zapisać siebie lub swoje dziecko na zajęcia? Skontaktuj się z nami bezpośrednio lub wypełnij formularz.
-                </p>
-                <div class="space-y-6">
-                    <a href="mailto:mjasinskaster@gmail.com" class="flex items-center gap-6 p-4 rounded-2xl hover:bg-white hover:shadow-lg transition group border border-transparent hover:border-gray-100">
-                        <div class="w-16 h-16 bg-buenos-red rounded-2xl flex items-center justify-center text-white shadow-md group-hover:scale-110 transition duration-300">
-                            <i class="fa-solid fa-envelope text-2xl"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Napisz e-mail</p>
-                            <p class="text-xl font-heading font-bold text-gray-800">mjasinskaster@gmail.com</p>
-                        </div>
-                    </a>
-                    <a href="tel:+48793055377" class="flex items-center gap-6 p-4 rounded-2xl hover:bg-white hover:shadow-lg transition group border border-transparent hover:border-gray-100">
-                        <div class="w-16 h-16 bg-day-blue rounded-2xl flex items-center justify-center text-white shadow-md group-hover:scale-110 transition duration-300">
-                            <i class="fa-solid fa-phone text-2xl"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Zadzwoń do nas</p>
-                            <p class="text-xl font-heading font-bold text-gray-800">+48 793 055 377</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
+    <!-- Kontakt (Zmodyfikowane: bez formularza) -->
+    <section id="kontakt" class="py-24 bg-gray-50 border-t border-gray-200 text-center">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-5xl font-heading font-black text-day-blue mb-6">Rozpocznijmy <br><span class="text-buenos-red">naukę!</span></h2>
+            <p class="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+                Masz pytania? Chcesz zapisać siebie lub swoje dziecko na zajęcia? Skontaktuj się z nami bezpośrednio, chętnie odpowiemy na wszystkie Twoje pytania.
+            </p>
             
-            <div class="lg:w-1/2 w-full">
-                <form onsubmit="event.preventDefault(); alert('Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.');" class="bg-white p-10 rounded-[30px] shadow-2xl border-t-8 border-buenos-red font-sans">
-                    <div class="mb-6">
-                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Imię i nazwisko</label>
-                        <input type="text" placeholder="Jan Kowalski" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                <!-- E-mail -->
+                <a href="mailto:mjasinskaster@gmail.com" class="flex flex-col items-center bg-white p-8 rounded-[30px] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-300 border-b-4 border-buenos-red w-full md:w-1/2">
+                    <div class="w-20 h-20 bg-buenos-red rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa-solid fa-envelope text-3xl"></i>
                     </div>
-                    <div class="mb-6">
-                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Wybierz kurs</label>
-                        <select class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition text-gray-600 cursor-pointer">
-                            <option value="">Wybierz interesujący Cię program...</option>
-                            <option>Dzieci 4-6 lat</option>
-                            <option>Dzieci 7-10 lat</option>
-                            <option>Nastolatki 11-13 lat</option>
-                            <option>Egzamin 8-klasisty</option>
-                            <option>Szkoła średnia / Dorośli</option>
-                        </select>
+                    <p class="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Napisz do nas</p>
+                    <p class="text-xl lg:text-2xl font-heading font-bold text-gray-800 break-all">mjasinskaster@gmail.com</p>
+                </a>
+                
+                <!-- Telefon -->
+                <a href="tel:+48793055377" class="flex flex-col items-center bg-white p-8 rounded-[30px] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-300 border-b-4 border-day-blue w-full md:w-1/2">
+                    <div class="w-20 h-20 bg-day-blue rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa-solid fa-phone text-3xl"></i>
                     </div>
-                    <div class="mb-8">
-                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Wiadomość</label>
-                        <textarea rows="4" placeholder="Napisz, jaki jest cel nauki, w czym możemy pomóc..." class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition resize-none"></textarea>
-                    </div>
-                    <button class="w-full bg-day-blue text-white py-4 rounded-xl font-heading font-bold text-lg hover:bg-buenos-red shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">Wyślij zapytanie</button>
-                </form>
+                    <p class="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Zadzwoń do nas</p>
+                    <p class="text-xl lg:text-2xl font-heading font-bold text-gray-800">+48 793 055 377</p>
+                </a>
             </div>
         </div>
     </section>
@@ -545,13 +518,13 @@
         
         <!-- Obszar Wiadomości (Scrollowany) -->
         <div id="chat-messages" class="flex-1 p-4 bg-gray-50 overflow-y-auto chat-scroll flex flex-col gap-4 max-h-[400px]">
-            <!-- Wiadomość AI (Dokładny tekst z instrukcji, umieszczony w jednym dymku z PS) -->
+            <!-- Zaktualizowana wiadomość AI -->
             <div class="flex items-end gap-2">
                 <div class="w-6 h-6 rounded-full bg-day-blue flex-shrink-0 flex items-center justify-center text-white text-[10px]">
                     <i class="fa-solid fa-robot"></i>
                 </div>
                 <div class="bg-white border border-gray-200 p-4 rounded-2xl rounded-bl-sm text-sm text-gray-700 shadow-sm leading-relaxed w-[85%]">
-                    Hello amigo! Jestem tu, by odpowiedzieć na wszelkie Twoje pytania. Mogę też od razu sprawdzić Twój poziom języka, żebyśmy wiedzieli jaki system do Ciebie dobrać i kiedy Cię umówić na zajęcia lub konsultacje.
+                    Hello amigo! Jestem tu, by odpowiedzieć na wszelkie Twoje pytania. Mogę też od razu sprawdzić Twój poziom języka, żebyśmy wiedzieli jaki system do Ciebie dobrać. Zostaw nam do siebie kontakt, a wrócimy z propozycją!
                     <div class="mt-3 p-3 bg-sun-yellow/10 border border-sun-yellow/30 rounded-xl text-xs text-gray-800 italic">
                         <strong>PS.</strong> Drogi rodzicu, możesz dać na chwilę urządzenie dziecku i w 3 minuty sprawdzimy jego poziom językowy!
                     </div>
@@ -585,14 +558,14 @@
                 const h = document.getElementById('hero-img');
                 h.src = MEDIA_CONFIG.heroImage;
                 h.classList.remove('hidden');
-                h.nextElementSibling.classList.add('hidden'); // ukryj ikonę
+                h.nextElementSibling.classList.add('hidden'); 
             }
             // Właścicielka
             if(MEDIA_CONFIG.ownerPhoto && MEDIA_CONFIG.ownerPhoto !== "") {
                 const o = document.getElementById('owner-img');
                 o.src = MEDIA_CONFIG.ownerPhoto;
                 o.classList.remove('hidden');
-                o.nextElementSibling.classList.add('hidden'); // ukryj ikonę
+                o.nextElementSibling.classList.add('hidden'); 
             }
             
             // Galeria
@@ -609,7 +582,7 @@
                 });
             }
 
-            // Opinie - aktualizacja awatarów i imion
+            // Opinie
             const testimImages = document.querySelectorAll('.testim-img');
             const testimIcons = document.querySelectorAll('.testim-icon');
             const testimNames = document.querySelectorAll('.testim-name');
@@ -633,7 +606,6 @@
             const item = btn.parentElement;
             const isActive = item.classList.contains('active');
             
-            // Zamknij wszystkie (opcjonalne, działa jak accordion group)
             document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
             
             if (!isActive) {
@@ -651,10 +623,9 @@
             icon.style.transform = isShowing ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // --- 3. AI Agent i integracja Webhook (n8n) ---
+        // --- 3. AI Agent i ROZBUDOWANA integracja Webhook (n8n) ---
         function toggleChat() {
             document.getElementById('ai-chat-window').classList.toggle('open');
-            // Ukryj powiadomienie (kropkę) na triggerze po otwarciu
             const pulse = document.querySelector('#ai-chat-trigger span');
             if(pulse) pulse.style.display = 'none';
         }
@@ -678,7 +649,7 @@
                 </div>`;
             
             input.value = '';
-            messages.scrollTop = messages.scrollHeight; // Scroll down
+            messages.scrollTop = messages.scrollHeight; 
 
             // Pokaż wizualny "typing indicator"
             const typingId = 'typing-' + Date.now();
@@ -694,44 +665,69 @@
             messages.scrollTop = messages.scrollHeight;
 
             try {
-                // TUTAJ ZMIEŃ NA URL SWOJEGO WEBHOOKA W N8N
+                // !!! TUTAJ ZMIEŃ NA URL SWOJEGO WEBHOOKA W N8N !!!
                 const WEBHOOK_URL = 'https://n8n.srv1319103.hstgr.cloud/webhook-test/1d3d11e9-7f0f-4421-bf36-1340d8dbad2d'; 
                 
-                // UWAGA: fetch wyrzuci błąd w konsoli jeśli adres wyżej jest pusty lub niepoprawny
                 const response = await fetch(WEBHOOK_URL, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({ message: text, sessionId: 'user-' + Date.now() })
                 });
                 
-                // Zakładamy, że n8n zwraca JSON typu: { "reply": "odpowiedź agenta" }
-                const data = await response.json();
+                // Odbieramy jako tekst, aby obsłużyć zarówno JSON jak i zwykły format tekstowy
+                const responseText = await response.text();
+                let agentReply = "";
+
+                try {
+                    // Próbujemy parsować odpowiedź jako JSON
+                    const data = JSON.parse(responseText);
+                    
+                    // N8n może zwrócić odpowiedź pod różnymi kluczami w zależności od Twojego scenariusza.
+                    // Sprawdzamy najpopularniejsze warianty z węzłów Webhook/Respond to Webhook.
+                    agentReply = data.output || data.reply || data.message || data.text || data.response;
+                    
+                    // Jeżeli n8n zwraca tablicę (często się zdarza przy defaultowym Response)
+                    if (!agentReply && Array.isArray(data) && data.length > 0) {
+                        agentReply = data[0].output || data[0].reply || data[0].message || data[0].text || data[0].response;
+                    }
+                    
+                    // Jeżeli żadne z powyższych nie pasuje, wyświetlamy zrzucony obiekt, 
+                    // żebyś wiedział, że coś dotarło (to ułatwia debugowanie w n8n)
+                    if (!agentReply) {
+                        agentReply = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+                    }
+                } catch (e) {
+                    // Jeżeli to nie był JSON, przyjmujemy po prostu czysty tekst z odpowiedzi
+                    agentReply = responseText;
+                }
                 
-                // Usuń "typing indicator"
-                document.getElementById(typingId).remove();
+                // Usuwamy animację pisania
+                const typingIndicator = document.getElementById(typingId);
+                if(typingIndicator) typingIndicator.remove();
                 
-                // Wyświetl odpowiedź
+                // Wyświetlamy ostateczną odpowiedź z n8n.
+                // Używamy whitespace-pre-wrap, aby zachować łamanie wierszy wysłane z n8n.
                 messages.innerHTML += `
                 <div class="flex items-end gap-2 mt-2">
                     <div class="w-6 h-6 rounded-full bg-day-blue flex-shrink-0 flex items-center justify-center text-white text-[10px]">
                         <i class="fa-solid fa-robot"></i>
                     </div>
-                    <div class="bg-white border border-gray-200 p-4 rounded-2xl rounded-bl-sm text-sm text-gray-700 shadow-sm leading-relaxed w-[85%]">
-                        ${data.reply || "Wiadomość została wysłana."}
-                    </div>
+                    <div class="bg-white border border-gray-200 p-4 rounded-2xl rounded-bl-sm text-sm text-gray-700 shadow-sm leading-relaxed w-[85%] whitespace-pre-wrap">${agentReply}</div>
                 </div>`;
                 
             } catch (error) {
                 console.error("Błąd webhooka:", error);
-                document.getElementById(typingId).remove();
-                // Awaryjna odpowiedź w razie braku połączenia
+                const typingIndicator = document.getElementById(typingId);
+                if(typingIndicator) typingIndicator.remove();
+                
+                // Awaryjna odpowiedź w razie braku połączenia / błędu CORS / złego linku
                 messages.innerHTML += `
                 <div class="flex items-end gap-2 mt-2">
                     <div class="w-6 h-6 rounded-full bg-buenos-red flex-shrink-0 flex items-center justify-center text-white text-[10px]">
                         <i class="fa-solid fa-exclamation-triangle"></i>
                     </div>
                     <div class="bg-red-50 border border-red-100 p-3 rounded-2xl rounded-bl-sm text-sm text-red-700 w-fit">
-                        Wystąpił problem z połączeniem. Proszę skontaktuj się pod nr telefonu: +48 793 055 377.
+                        Wystąpił problem z połączeniem z asystentem. Upewnij się, że poprawnie podpiąłeś link do webhooka n8n.
                     </div>
                 </div>`;
             }
