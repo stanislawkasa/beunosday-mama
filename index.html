@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuenosDay - Szkoła Językowa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Nowoczesne czcionki: Poppins (Nagłówki) & Inter (Tekst) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,400;0,600;0,800;0,900;1,800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --buenos-red: #d12026;
+            --day-blue: #2e3192;
+            --sun-yellow: #fbb03b;
+        }
+        
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+
+        .bg-buenos-red { background-color: var(--buenos-red); }
+        .text-buenos-red { color: var(--buenos-red); }
+        .bg-day-blue { background-color: var(--day-blue); }
+        .text-day-blue { color: var(--day-blue); }
+        .bg-sun-yellow { background-color: var(--sun-yellow); }
+        
+        /* Akordeony dla Oferty i FAQ */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 600px;
+        }
+        .accordion-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        
+        /* O mnie - Czytaj więcej */
+        .about-more { display: none; }
+        .about-more.show { display: block; animation: fadeIn 0.5s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(46,49,146,0.05) 0%, rgba(209,32,38,0.05) 100%);
+        }
+
+        /* Agent AI Widget */
+        #ai-chat-window {
+            display: none;
+            bottom: 85px;
+            right: 20px;
+            width: 350px;
+            max-height: 80vh;
+            z-index: 1000;
+        }
+        @media (max-width: 640px) {
+            #ai-chat-window {
+                width: calc(100% - 40px);
+                bottom: 80px;
+            }
+        }
+        #ai-chat-window.open { display: flex; animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Scrollbar dla czatu */
+        .chat-scroll::-webkit-scrollbar { width: 6px; }
+        .chat-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px;}
+        .chat-scroll::-webkit-scrollbar-thumb { background: var(--day-blue); border-radius: 8px;}
+    </style>
+</head>
+<body class="text-gray-800 bg-white">
+
+    <!-- ========================================== -->
+    <!-- KONFIGURACJA ZDJĘĆ I PLIKÓW (NETLIFY) -->
+    <!-- ========================================== -->
+    <script>
+        const MEDIA_CONFIG = {
+            // Wklej tutaj linki wygenerowane przez Netlify. Jeśli zostawisz puste, wyświetlą się ikony zastępcze.
+            logo: "", // np. "https://twoja-strona.netlify.app/logo.png"
+            heroImage: "", 
+            ownerPhoto: "",
+            gallery: [
+                "", // Zdjęcie 1
+                "", // Zdjęcie 2
+                "", // Zdjęcie 3
+                ""  // Zdjęcie 4
+            ],
+            testimonials: [
+                { avatar: "", name: "Anna Kowalska" }, // Opinia 1
+                { avatar: "", name: "Tomasz Nowak" },   // Opinia 2
+                { avatar: "", name: "Katarzyna Wiśniewska" } // Opinia 3
+            ]
+        };
+    </script>
+
+    <!-- Nawigacja -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md border-b-4 border-buenos-red">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <!-- Kontener na logo z Netlify -->
+                <img id="logo-img" src="" alt="BuenosDay Logo" class="h-12 hidden">
+                <!-- Tekstowy zamiennik, jeśli brak pliku z logo -->
+                <div id="logo-placeholder" class="text-3xl font-heading italic font-extrabold tracking-tight">
+                    <span class="text-buenos-red">Buenos</span><span class="text-day-blue">Day</span>
+                </div>
+            </a>
+            <!-- Menu na Desktop -->
+            <div class="hidden lg:flex space-x-6 font-semibold text-gray-600 text-sm uppercase tracking-wide">
+                <a href="#o-mnie" class="hover:text-buenos-red transition">O mnie</a>
+                <a href="#oferta" class="hover:text-buenos-red transition">Kursy</a>
+                <a href="#metoda" class="hover:text-buenos-red transition">Metoda</a>
+                <a href="#galeria" class="hover:text-buenos-red transition">Galeria</a>
+                <a href="#opinie" class="hover:text-buenos-red transition">Opinie</a>
+                <a href="#faq" class="hover:text-buenos-red transition">FAQ</a>
+            </div>
+            <div class="hidden md:block">
+                <a href="#kontakt" class="bg-buenos-red text-white font-heading font-bold px-8 py-3 rounded-full hover:bg-red-700 hover:shadow-lg transition">Zapisz się</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-20 overflow-hidden relative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 z-10">
+                <h1 class="text-5xl md:text-6xl font-heading font-extrabold text-day-blue mb-6 leading-[1.1]">
+                    Tworzymy nowe <br><span class="text-buenos-red italic">możliwości</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                    Z nami nauka angielskiego i hiszpańskiego to nie tylko lekcje – to realne benefity i pewność siebie w każdej sytuacji.
+                </p>
+                <div class="flex flex-wrap gap-4 font-heading">
+                    <a href="#oferta" class="bg-day-blue text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:-translate-y-1 transition duration-300">Sprawdź kursy</a>
+                    <a href="#kontakt" class="border-2 border-buenos-red text-buenos-red bg-white px-8 py-4 rounded-xl font-bold hover:bg-buenos-red hover:text-white transition duration-300">Kontakt</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative w-full h-80 md:h-[400px]">
+                <div class="w-full h-full bg-white rounded-[40px] overflow-hidden shadow-2xl border-8 border-white flex items-center justify-center relative z-10">
+                    <img id="hero-img" src="" alt="BuenosDay Nauka" class="w-full h-full object-cover hidden">
+                    <i class="fa-solid fa-graduation-cap text-9xl text-day-blue opacity-10"></i>
+                </div>
+                <!-- Ozdobne kółko -->
+                <div class="absolute -bottom-6 -left-6 bg-sun-yellow p-8 rounded-full shadow-xl z-20 w-32 h-32 flex flex-col items-center justify-center text-center transform -rotate-12">
+                    <i class="fa-solid fa-star text-white text-3xl mb-1"></i>
+                    <p class="text-day-blue font-heading font-black text-xs uppercase">Sukces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liczniki (Z zachowaniem pierwotnych danych) -->
+    <section class="py-12 bg-day-blue text-white relative">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/20">
+            <div class="p-4">
+                <span class="block text-5xl font-heading font-black mb-2 text-sun-yellow">10+ lat</span>
+                <span class="uppercase tracking-widest text-sm font-semibold opacity-90">Doświadczenia</span>
+            </div>
+            <div class="p-4">
+                <span class="block text-5xl font-heading font-black mb-2 text-sun-yellow">200+</span>
+                <span class="uppercase tracking-widest text-sm font-semibold opacity-90">Zadowolonych uczniów</span>
+            </div>
+            <div class="p-4">
+                <span class="block text-5xl font-heading font-black mb-2 text-sun-yellow">30+</span>
+                <span class="uppercase tracking-widest text-sm font-semibold opacity-90">Kursów i certyfikatów</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- O właścicielce -->
+    <section id="o-mnie" class="py-24 container mx-auto px-4">
+        <div class="flex flex-col md:flex-row gap-16 items-start">
+            <div class="md:w-1/3 relative">
+                <div class="absolute inset-0 bg-sun-yellow rounded-[40px] transform rotate-3 scale-105 z-0"></div>
+                <div class="aspect-square bg-gray-100 rounded-[40px] border-4 border-white overflow-hidden flex items-center justify-center relative z-10 shadow-xl">
+                    <img id="owner-img" src="" alt="Właścicielka" class="w-full h-full object-cover hidden">
+                    <i class="fa-solid fa-user-tie text-9xl text-gray-300"></i>
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <h2 class="text-4xl font-heading font-extrabold text-day-blue mb-8">O mnie i mojej misji</h2>
+                <div class="text-lg leading-relaxed text-gray-700">
+                    <p class="mb-4">
+                        <strong class="text-buenos-red">Bardzo wiele rzeczy mnie cieszy w życiu :)</strong>, a zwłaszcza tworzenie nowych możliwości sobie i innym. Od wielu lat z zaangażowaniem i skutecznie uczę języków obcych, ponieważ wierzę i wiem, że ich praktyczna znajomość te nowe możliwości stwarza.
+                    </p>
+                    <p class="mb-4">
+                        Moje uczennice i moi uczniowie mają konkretne „benefity” wynikające ze znajomości języka angielskiego lub hiszpańskiego.
+                    </p>
+                    
+                    <div id="about-expanded" class="about-more">
+                        <div class="p-6 bg-gray-50 rounded-2xl border-l-4 border-sun-yellow my-6">
+                            <p class="italic mb-4">
+                                "Uwielbiam patrzeć jak rosną ich praktyczne umiejętności a potem słyszeć, że dostali się do wybranej klasy szkoły średniej z międzynarodową maturą, wykorzystywali znajomość języka w podróży, efektywniej, wreszcie bez stresu komunikują się w swojej pracy, z radością mogą korzystać z obcojęzycznych podcastów, webinarów czy oglądać w oryginale ulubione filmy i seriale."
+                            </p>
+                        </div>
+                        <p class="mb-4">
+                            Każdy ma inne cele językowe i potrzebuje różnorodnych metod i technik aby nauczyć się języka. Dlatego też uważnie obserwuję każdego mojego ucznia, tak aby poznać jego predyspozycje do konkretnych form nauki języka i następnie indywidualnie dobieram metody, aby jak najlepiej wykorzystać potencjał moich studentów i studentek.
+                        </p>
+                        <p class="mb-4">
+                            Ze starszymi uczniami dobieramy oczywiście wspólnie te optymalne dla nich sposoby :))
+                        </p>
+                        <p class="font-bold text-day-blue">
+                            Bardzo ważny w mojej pracy jest stopniowe prowadzenie kursantów do samodzielności oraz system powtórek, który gwarantuje trwałe efekty nauki i ciągły przyrost umiejętności.
+                        </p>
+                    </div>
+                    
+                    <button onclick="toggleAbout()" id="about-btn" class="mt-6 font-heading font-bold text-buenos-red flex items-center gap-2 hover:bg-buenos-red hover:text-white px-6 py-2 rounded-full border-2 border-buenos-red transition duration-300">
+                        <span>Czytaj więcej</span> <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta (Akordeony - pełne oryginalne teksty) -->
+    <section id="oferta" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <span class="text-buenos-red font-bold uppercase tracking-widest text-sm mb-2 block">Dopasowane do Ciebie</span>
+                <h2 class="text-4xl font-heading font-extrabold text-day-blue">Nasze Kursy i Programy</h2>
+            </div>
+
+            <div class="space-y-4 font-heading">
+                <!-- Dzieci 4-6 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-day-blue">Dzieci 4-6 lat</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-buenos-red transition-colors">
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content font-sans text-gray-600">
+                        <div class="px-8 pb-8 pt-2">
+                            <p>Autorski program nauczania, oparty na najwyższej klasy materiałach. Zajęcia bardzo kreatywne, pełne: gier, zabaw i eksperymentów, świetnie przygotowują dziecko do mówienia już od najmłodszych lat, na naprawdę wysokim poziomie!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dzieci 7-10 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-day-blue">Dzieci 7-10 lat</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-buenos-red transition-colors">
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content font-sans text-gray-600">
+                        <div class="px-8 pb-8 pt-2">
+                            <p>Program dalej pełny kreatywności, lecz bardziej wypełniony wiedzą. Praca na profesjonalnym podręczniku „Tiger and Friends”, nauka globalnego czytania i przygotowanie do testów, kartkówek w szkole.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nastolatki 11-13 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-day-blue">Nastolatki 11-13 lat</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-buenos-red transition-colors">
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content font-sans text-gray-600">
+                        <div class="px-8 pb-8 pt-2">
+                            <p>Więcej samodzielności, ale także możliwości decyzji ze strony ucznia, perfekcyjne przygotowanie do wszelkich testów w szkole, nauka mnemotechnik i sposobów notowania. Dalej również nie zabraknie kreatywnych elementów :)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Egzamin 8-klasisty -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-day-blue">7-8 klasa (egzamin 8-klasisty)</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-buenos-red transition-colors">
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content font-sans text-gray-600">
+                        <div class="px-8 pb-8 pt-2">
+                            <p>Wysokiej jakości i przyjemne do wykonywania przygotowanie do egzaminów, oraz opanowywanie angielskiego na naprawdę wysokim i przede wszystkim praktycznym, komunikatywnym poziomie.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Szkoła średnia i dorośli -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-day-blue">Szkoła średnia i dorośli</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-buenos-red transition-colors">
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content font-sans text-gray-600">
+                        <div class="px-8 pb-8 pt-2">
+                            <p>Wszystko dostosowane i spersonalizowane pod ucznia, jego charakter, obecny poziom opanowania języka i przede wszystkim cel nauki! Profesjonalne i kreatywne materiały, mnemotechniki i systemy powtórek.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodyka (Z pierwotnej wersji) -->
+    <section id="metoda" class="py-24 container mx-auto px-4">
+        <h2 class="text-4xl font-heading font-extrabold text-day-blue text-center mb-16">Dlaczego nasza metoda działa?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xl hover:-translate-y-2 transition duration-300 group">
+                <div class="w-16 h-16 bg-sun-yellow rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-eye text-2xl text-day-blue"></i>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-day-blue mb-4">Uważna Obserwacja</h3>
+                <p class="text-gray-600">Zawsze indywidualnie poznajemy predyspozycje ucznia do konkretnych form nauki języka.</p>
+            </div>
+            <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xl hover:-translate-y-2 transition duration-300 group">
+                <div class="w-16 h-16 bg-buenos-red rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-brain text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-day-blue mb-4">Mnemotechniki</h3>
+                <p class="text-gray-600">Wdrażamy sprawdzone techniki zapamiętywania dla znacznie szybszych i trwalszych efektów.</p>
+            </div>
+            <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xl hover:-translate-y-2 transition duration-300 group">
+                <div class="w-16 h-16 bg-day-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-repeat text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-day-blue mb-4">System Powtórek</h3>
+                <p class="text-gray-600">Nasz autorski system gwarantuje trwałe efekty nauki i ciągły przyrost umiejętności.</p>
+            </div>
+            <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xl hover:-translate-y-2 transition duration-300 group">
+                <div class="w-16 h-16 bg-sun-yellow rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-rocket text-2xl text-day-blue"></i>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-day-blue mb-4">Samodzielność</h3>
+                <p class="text-gray-600">Stopniowo prowadzimy kursantów do pełnej samodzielności i swobody językowej.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria (Nowa z Netlify) -->
+    <section id="galeria" class="py-20 bg-gray-50 border-y border-gray-200">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-heading font-extrabold text-day-blue text-center mb-12">Galeria BuenosDay</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-container">
+                <!-- Placeholdery, zostaną zastąpione przez JS jeśli linki będą w MEDIA_CONFIG -->
+                <div class="aspect-square bg-gray-200 rounded-2xl flex items-center justify-center text-gray-400 text-3xl shadow-inner"><i class="fa-solid fa-image"></i></div>
+                <div class="aspect-square bg-gray-200 rounded-2xl flex items-center justify-center text-gray-400 text-3xl shadow-inner"><i class="fa-solid fa-image"></i></div>
+                <div class="aspect-square bg-gray-200 rounded-2xl flex items-center justify-center text-gray-400 text-3xl shadow-inner"><i class="fa-solid fa-image"></i></div>
+                <div class="aspect-square bg-gray-200 rounded-2xl flex items-center justify-center text-gray-400 text-3xl shadow-inner"><i class="fa-solid fa-image"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opinie / Referencje -->
+    <section id="opinie" class="py-24 bg-day-blue text-white overflow-hidden relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl font-heading font-extrabold text-center mb-16 text-white">Co mówią o nas kursanci?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonials-container">
+                <!-- Opinia 1 -->
+                <div class="bg-white/10 p-8 rounded-3xl backdrop-blur-md border border-white/20 shadow-xl">
+                    <div class="flex text-sun-yellow mb-4 text-lg">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="italic mb-8 text-gray-200">"Super podejście do ucznia, świetne materiały i zero stresu! Dzięki BuenosDay wreszcie przełamałam barierę językową i swobodnie rozmawiam w pracy. Bardzo polecam!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden bg-gray-300 border-2 border-sun-yellow flex items-center justify-center">
+                            <img src="" class="testim-img hidden w-full h-full object-cover">
+                            <i class="fa-solid fa-user text-gray-500 testim-icon"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold font-heading testim-name">Anna Kowalska</p>
+                            <p class="text-xs text-gray-300">Kursantka (Dorośli)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 2 -->
+                <div class="bg-white/10 p-8 rounded-3xl backdrop-blur-md border border-white/20 shadow-xl">
+                    <div class="flex text-sun-yellow mb-4 text-lg">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="italic mb-8 text-gray-200">"Zajęcia prowadzone są w rewelacyjnej atmosferze. Syn z wielką chęcią uczestniczy w lekcjach i chłonie wiedzę jak gąbka. Widać ogromne zaangażowanie i pasję."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden bg-gray-300 border-2 border-sun-yellow flex items-center justify-center">
+                            <img src="" class="testim-img hidden w-full h-full object-cover">
+                            <i class="fa-solid fa-user text-gray-500 testim-icon"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold font-heading testim-name">Tomasz Nowak</p>
+                            <p class="text-xs text-gray-300">Rodzic</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 3 -->
+                <div class="bg-white/10 p-8 rounded-3xl backdrop-blur-md border border-white/20 shadow-xl">
+                    <div class="flex text-sun-yellow mb-4 text-lg">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="italic mb-8 text-gray-200">"Egzamin ósmoklasisty zdany na 98%! Mnemotechniki naprawdę działają, a lekcje nie były nudnym wkuwaniem, tylko czystą przyjemnością. Dziękuję!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden bg-gray-300 border-2 border-sun-yellow flex items-center justify-center">
+                            <img src="" class="testim-img hidden w-full h-full object-cover">
+                            <i class="fa-solid fa-user text-gray-500 testim-icon"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold font-heading testim-name">Katarzyna Wiśniewska</p>
+                            <p class="text-xs text-gray-300">Uczennica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Abstrakcyjne tło w sekcji opinii -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-buenos-red rounded-full opacity-20 blur-3xl"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 container mx-auto px-4 max-w-3xl">
+        <h2 class="text-4xl font-heading font-extrabold text-day-blue text-center mb-12">Pytania i Odpowiedzi</h2>
+        <div class="space-y-4">
+            <!-- Pytanie 1 (Wymagane informacja o grupach) -->
+            <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <button class="w-full px-8 py-5 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                    <span class="text-lg font-heading font-bold text-day-blue">W jakich grupach odbywają się zajęcia?</span>
+                    <i class="fa-solid fa-chevron-down text-buenos-red transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="px-8 pb-6 pt-2 text-gray-600">
+                        <p>Zajęcia prowadzimy <strong>indywidualnie</strong>, w <strong>parach</strong> oraz w niewielkich, <strong>3-4 osobowych grupach</strong>. Dzięki temu mamy pewność, że poświęcamy każdemu uczniowi wystarczająco dużo uwagi i precyzyjnie dopasowujemy metody do jego predyspozycji.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pytanie 2 -->
+            <div class="accordion-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <button class="w-full px-8 py-5 flex justify-between items-center text-left hover:bg-gray-50 transition" onclick="toggleAccordion(this)">
+                    <span class="text-lg font-heading font-bold text-day-blue">Jak umówić się na zajęcia próbne / konsultację?</span>
+                    <i class="fa-solid fa-chevron-down text-buenos-red transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="px-8 pb-6 pt-2 text-gray-600">
+                        <p>Wystarczy zadzwonić na nasz numer lub napisać maila. Możesz też skorzystać z Agenta AI w prawym dolnym rogu ekranu, aby szybko sprawdzić poziom języka i umówić spotkanie!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="py-24 bg-gray-50 border-t border-gray-200">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row gap-16 items-center">
+            <div class="lg:w-1/2 w-full">
+                <h2 class="text-5xl font-heading font-black text-day-blue mb-6">Rozpocznijmy <br><span class="text-buenos-red">naukę!</span></h2>
+                <p class="text-lg text-gray-600 mb-10">
+                    Masz pytania? Chcesz zapisać siebie lub swoje dziecko na zajęcia? Skontaktuj się z nami bezpośrednio lub wypełnij formularz.
+                </p>
+                <div class="space-y-6">
+                    <a href="mailto:mjasinskaster@gmail.com" class="flex items-center gap-6 p-4 rounded-2xl hover:bg-white hover:shadow-lg transition group border border-transparent hover:border-gray-100">
+                        <div class="w-16 h-16 bg-buenos-red rounded-2xl flex items-center justify-center text-white shadow-md group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-envelope text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Napisz e-mail</p>
+                            <p class="text-xl font-heading font-bold text-gray-800">mjasinskaster@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="tel:+48793055377" class="flex items-center gap-6 p-4 rounded-2xl hover:bg-white hover:shadow-lg transition group border border-transparent hover:border-gray-100">
+                        <div class="w-16 h-16 bg-day-blue rounded-2xl flex items-center justify-center text-white shadow-md group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-phone text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Zadzwoń do nas</p>
+                            <p class="text-xl font-heading font-bold text-gray-800">+48 793 055 377</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 w-full">
+                <form onsubmit="event.preventDefault(); alert('Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.');" class="bg-white p-10 rounded-[30px] shadow-2xl border-t-8 border-buenos-red font-sans">
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Imię i nazwisko</label>
+                        <input type="text" placeholder="Jan Kowalski" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Wybierz kurs</label>
+                        <select class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition text-gray-600 cursor-pointer">
+                            <option value="">Wybierz interesujący Cię program...</option>
+                            <option>Dzieci 4-6 lat</option>
+                            <option>Dzieci 7-10 lat</option>
+                            <option>Nastolatki 11-13 lat</option>
+                            <option>Egzamin 8-klasisty</option>
+                            <option>Szkoła średnia / Dorośli</option>
+                        </select>
+                    </div>
+                    <div class="mb-8">
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Wiadomość</label>
+                        <textarea rows="4" placeholder="Napisz, jaki jest cel nauki, w czym możemy pomóc..." class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-day-blue focus:ring-1 focus:ring-day-blue transition resize-none"></textarea>
+                    </div>
+                    <button class="w-full bg-day-blue text-white py-4 rounded-xl font-heading font-bold text-lg hover:bg-buenos-red shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">Wyślij zapytanie</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 bg-white text-center border-t border-gray-100">
+        <div class="flex items-center justify-center space-x-2 mb-4 font-heading font-extrabold italic text-2xl">
+            <span class="text-buenos-red">Buenos</span><span class="text-day-blue">Day</span>
+        </div>
+        <p class="text-gray-400 text-sm">© 2024 Szkoła Językowa BuenosDay. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- AI CHAT AGENT WIDGET -->
+    <!-- ========================================== -->
+    <div id="ai-chat-trigger" onclick="toggleChat()" class="fixed bottom-6 right-6 w-16 h-16 bg-buenos-red text-white rounded-full flex items-center justify-center shadow-2xl cursor-pointer hover:scale-110 hover:shadow-red-500/50 transition duration-300 z-[1001]">
+        <i class="fa-solid fa-robot text-2xl"></i>
+        <!-- Pulsowanie kropki powiadomienia -->
+        <span class="absolute top-0 right-0 w-4 h-4 bg-green-400 border-2 border-white rounded-full animate-pulse"></span>
+    </div>
+
+    <div id="ai-chat-window" class="fixed bg-white rounded-2xl shadow-2xl flex-col border border-gray-200 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-day-blue p-4 text-white flex justify-between items-center shadow-md z-10 relative">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-robot text-sm"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-bold block text-sm leading-tight">BuenosDay Agent</span>
+                    <span class="text-[10px] text-green-300 flex items-center gap-1"><i class="fa-solid fa-circle text-[8px]"></i> Online</span>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center transition"><i class="fa-solid fa-times"></i></button>
+        </div>
+        
+        <!-- Obszar Wiadomości (Scrollowany) -->
+        <div id="chat-messages" class="flex-1 p-4 bg-gray-50 overflow-y-auto chat-scroll flex flex-col gap-4 max-h-[400px]">
+            <!-- Wiadomość AI (Dokładny tekst z instrukcji, umieszczony w jednym dymku z PS) -->
+            <div class="flex items-end gap-2">
+                <div class="w-6 h-6 rounded-full bg-day-blue flex-shrink-0 flex items-center justify-center text-white text-[10px]">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="bg-white border border-gray-200 p-4 rounded-2xl rounded-bl-sm text-sm text-gray-700 shadow-sm leading-relaxed w-[85%]">
+                    Hello amigo! Jestem tu, by odpowiedzieć na wszelkie Twoje pytania. Mogę też od razu sprawdzić Twój poziom języka, żebyśmy wiedzieli jaki system do Ciebie dobrać i kiedy Cię umówić na zajęcia lub konsultacje.
+                    <div class="mt-3 p-3 bg-sun-yellow/10 border border-sun-yellow/30 rounded-xl text-xs text-gray-800 italic">
+                        <strong>PS.</strong> Drogi rodzicu, możesz dać na chwilę urządzenie dziecku i w 3 minuty sprawdzimy jego poziom językowy!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="p-4 bg-white border-t border-gray-100 flex gap-2">
+            <input id="chat-input" type="text" placeholder="Napisz wiadomość..." class="flex-1 bg-gray-50 px-4 py-3 rounded-xl outline-none border border-gray-200 focus:border-day-blue focus:ring-1 focus:ring-day-blue text-sm transition" onkeypress="handleEnter(event)">
+            <button onclick="sendToN8N()" class="bg-buenos-red text-white w-12 h-12 rounded-xl flex items-center justify-center hover:bg-red-700 shadow-md hover:shadow-lg transition">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIKA JS -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. Ładowanie zasobów z obiektu Netlify (MEDIA_CONFIG) ---
+        window.onload = () => {
+            // Logo
+            if(MEDIA_CONFIG.logo && MEDIA_CONFIG.logo !== "") {
+                document.getElementById('logo-img').src = MEDIA_CONFIG.logo;
+                document.getElementById('logo-img').classList.remove('hidden');
+                document.getElementById('logo-placeholder').classList.add('hidden');
+            }
+            // Hero
+            if(MEDIA_CONFIG.heroImage && MEDIA_CONFIG.heroImage !== "") {
+                const h = document.getElementById('hero-img');
+                h.src = MEDIA_CONFIG.heroImage;
+                h.classList.remove('hidden');
+                h.nextElementSibling.classList.add('hidden'); // ukryj ikonę
+            }
+            // Właścicielka
+            if(MEDIA_CONFIG.ownerPhoto && MEDIA_CONFIG.ownerPhoto !== "") {
+                const o = document.getElementById('owner-img');
+                o.src = MEDIA_CONFIG.ownerPhoto;
+                o.classList.remove('hidden');
+                o.nextElementSibling.classList.add('hidden'); // ukryj ikonę
+            }
+            
+            // Galeria
+            const gc = document.getElementById('gallery-container');
+            const validGalleryImages = MEDIA_CONFIG.gallery.filter(url => url !== "");
+            if(validGalleryImages.length > 0) {
+                gc.innerHTML = '';
+                validGalleryImages.forEach(url => {
+                    gc.innerHTML += `
+                        <div class="aspect-square rounded-2xl overflow-hidden shadow-md group cursor-pointer relative bg-gray-200">
+                            <img src="${url}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-day-blue/20 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        </div>`;
+                });
+            }
+
+            // Opinie - aktualizacja awatarów i imion
+            const testimImages = document.querySelectorAll('.testim-img');
+            const testimIcons = document.querySelectorAll('.testim-icon');
+            const testimNames = document.querySelectorAll('.testim-name');
+            
+            MEDIA_CONFIG.testimonials.forEach((testim, index) => {
+                if (index < testimNames.length) {
+                    if (testim.name && testim.name !== "") {
+                        testimNames[index].innerText = testim.name;
+                    }
+                    if (testim.avatar && testim.avatar !== "") {
+                        testimImages[index].src = testim.avatar;
+                        testimImages[index].classList.remove('hidden');
+                        testimIcons[index].classList.add('hidden');
+                    }
+                }
+            });
+        };
+
+        // --- 2. Interakcje (Akordeony i "Czytaj więcej") ---
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Zamknij wszystkie (opcjonalne, działa jak accordion group)
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        function toggleAbout() {
+            const content = document.getElementById('about-expanded');
+            const btn = document.getElementById('about-btn');
+            const icon = btn.querySelector('i');
+            const isShowing = content.classList.toggle('show');
+            
+            btn.querySelector('span').innerText = isShowing ? 'Zwiń opis' : 'Czytaj więcej';
+            icon.style.transform = isShowing ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // --- 3. AI Agent i integracja Webhook (n8n) ---
+        function toggleChat() {
+            document.getElementById('ai-chat-window').classList.toggle('open');
+            // Ukryj powiadomienie (kropkę) na triggerze po otwarciu
+            const pulse = document.querySelector('#ai-chat-trigger span');
+            if(pulse) pulse.style.display = 'none';
+        }
+
+        function handleEnter(e) {
+            if(e.key === 'Enter') sendToN8N();
+        }
+
+        async function sendToN8N() {
+            const input = document.getElementById('chat-input');
+            const messages = document.getElementById('chat-messages');
+            const text = input.value.trim();
+            if(!text) return;
+
+            // Dodaj wiadomość użytkownika do UI
+            messages.innerHTML += `
+                <div class="flex items-end justify-end gap-2 mt-2">
+                    <div class="bg-day-blue text-white px-4 py-3 rounded-2xl rounded-br-sm text-sm shadow-sm w-fit max-w-[85%]">
+                        ${text}
+                    </div>
+                </div>`;
+            
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight; // Scroll down
+
+            // Pokaż wizualny "typing indicator"
+            const typingId = 'typing-' + Date.now();
+            messages.innerHTML += `
+                <div id="${typingId}" class="flex items-end gap-2 mt-2 opacity-70">
+                    <div class="w-6 h-6 rounded-full bg-gray-300 flex-shrink-0 flex items-center justify-center text-white text-[10px]">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-gray-200 p-3 rounded-2xl rounded-bl-sm text-sm text-gray-600 w-fit">
+                        pisze...
+                    </div>
+                </div>`;
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                // TUTAJ ZMIEŃ NA URL SWOJEGO WEBHOOKA W N8N
+                const WEBHOOK_URL = 'https://n8n.srv1319103.hstgr.cloud/webhook-test/1d3d11e9-7f0f-4421-bf36-1340d8dbad2d'; 
+                
+                // UWAGA: fetch wyrzuci błąd w konsoli jeśli adres wyżej jest pusty lub niepoprawny
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ message: text, sessionId: 'user-' + Date.now() })
+                });
+                
+                // Zakładamy, że n8n zwraca JSON typu: { "reply": "odpowiedź agenta" }
+                const data = await response.json();
+                
+                // Usuń "typing indicator"
+                document.getElementById(typingId).remove();
+                
+                // Wyświetl odpowiedź
+                messages.innerHTML += `
+                <div class="flex items-end gap-2 mt-2">
+                    <div class="w-6 h-6 rounded-full bg-day-blue flex-shrink-0 flex items-center justify-center text-white text-[10px]">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-4 rounded-2xl rounded-bl-sm text-sm text-gray-700 shadow-sm leading-relaxed w-[85%]">
+                        ${data.reply || "Wiadomość została wysłana."}
+                    </div>
+                </div>`;
+                
+            } catch (error) {
+                console.error("Błąd webhooka:", error);
+                document.getElementById(typingId).remove();
+                // Awaryjna odpowiedź w razie braku połączenia
+                messages.innerHTML += `
+                <div class="flex items-end gap-2 mt-2">
+                    <div class="w-6 h-6 rounded-full bg-buenos-red flex-shrink-0 flex items-center justify-center text-white text-[10px]">
+                        <i class="fa-solid fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="bg-red-50 border border-red-100 p-3 rounded-2xl rounded-bl-sm text-sm text-red-700 w-fit">
+                        Wystąpił problem z połączeniem. Proszę skontaktuj się pod nr telefonu: +48 793 055 377.
+                    </div>
+                </div>`;
+            }
+            
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
